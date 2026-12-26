@@ -87,7 +87,7 @@
     if (a) initiateCheckout();
   });
 
-  /* ---------- Máscaras ---------- */
+(function(){var U='https://pay.cakto.com.br/8ye7r7u_1553708';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#checkout"]');if(!a)return;e.preventDefault();var p=new URLSearchParams();Object.keys(utms).forEach(function(k){p.set(k,utms[k]);});try{var f=new URLSearchParams(location.search).get('fbclid');if(f)p.set('fbclid',f);}catch(x){}var q=p.toString();setTimeout(function(){location.href=U+(q?'?'+q:'');},300);});})(); /* ---------- Máscaras ---------- */
   function digits(s) { return String(s || '').replace(/\D/g, ''); }
   function mask(el, fn) { el.addEventListener('input', function () { el.value = fn(el.value); }); }
   mask($('ck-phone'), function (v) {
