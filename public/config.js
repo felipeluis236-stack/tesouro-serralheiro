@@ -1,0 +1,26 @@
+/* ============================================================
+   CONFIGURAÇÃO PÚBLICA (nada secreto aqui, vai para o navegador)
+   Os segredos da Cakto ficam nas variáveis de ambiente da Vercel.
+   ============================================================ */
+window.CFG = {
+  /* ID do Pixel da Meta (Gerenciador de Eventos > Fontes de dados). Vazio = pixel desligado. */
+  META_PIXEL_ID: "",
+
+  /* ID do Pixel do Utmify (Utmify > Pixels). Vazio = desligado. */
+  UTMIFY_PIXEL_ID: "",
+
+  /* client_id da chave de API da Cakto usada SÓ para cartão no navegador.
+     Crie uma chave com os escopos: leitura, escrita e tokenização de cartão.
+     Este ID é público (não é o secret). Vazio = só Pix. */
+  CAKTO_SDK_CLIENT_ID: "",
+
+  /* Preço exibido e enviado ao pixel (precisa bater com a oferta da Cakto) */
+  PRICE: 4.99,
+  CURRENCY: "BRL",
+  PRODUCT_NAME: "Pack Tesouro do Serralheiro",
+
+  /* Imagens. O script scripts/baixar-imagens.mjs baixa tudo para public/assets
+     e troca estes dois valores sozinho. */
+  IMG_BASE: "https://tesourodoserralheirocheck.paginatto.com/api/public/sites/tesourodoserralheiro/images",
+  IMG_EXT: ""
+};
