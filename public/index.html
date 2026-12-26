@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack Tesouro do Serralheiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--accent:#ff9500;--body-font:'Inter',sans-serif;--heading-font:'Inter',sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#0c0e12}
+  .s{padding:64px 16px;background:#0c0e12;color:#e8e6e3;font-family:var(--body-font);text-align:center}
+  .alt{background:#1e2229}
+  .w{max-width:328px;margin:0 auto}
+  h1{margin:0;font-family:var(--heading-font);font-size:36px;line-height:1.2;font-weight:800;color:#ff9500}
+  h2{margin:0 0 15px;font-family:var(--heading-font);font-size:30px;line-height:1.2;font-weight:700;color:#ff9500}
+  p{margin:0;font-size:18px;line-height:1.6}
+  .mut{color:#818898}
+  .ic{display:block;width:32px;height:32px;object-fit:cover}
+  .i0{object-position:50% 0%}.i1{object-position:50% 6.25%}.i2{object-position:50% 12.5%}.i3{object-position:50% 18.75%}
+  .i4{object-position:50% 25%}.i5{object-position:50% 31.25%}.i6{object-position:50% 37.5%}.i7{object-position:50% 43.75%}
+  .i8{object-position:50% 50%}.i9{object-position:50% 56.25%}.i10{object-position:50% 62.5%}.i11{object-position:50% 68.75%}
+  .i12{object-position:50% 75%}.i13{object-position:50% 81.25%}.i14{object-position:50% 87.5%}.i16{object-position:50% 100%}
+  .top{padding-top:28px;padding-bottom:35px}
+  .sub{margin-top:30px;font-weight:800}
+  .or{color:#ff9500}
+  .lead{margin-top:36px;color:#818898}
+  .btn{display:block;margin:40px 6px 0;padding:22px 12px;border-radius:16px;background:#ff9500;color:#000;font-size:17px;line-height:1.3;font-weight:700;text-decoration:none}
+  .mock{display:block;width:340px;max-width:100%;margin:14px auto 0}
+  .again{display:block;width:289px;max-width:100%;margin:78px auto 0}
+  .kick{margin-bottom:72px;color:#e8e6e3}
+  .card{margin-top:24px;padding:25px 24px;background:#16181d;border:1px solid #272c35;border-radius:12px;text-align:left}
+  .card h3{margin:13px 0 10px;font-family:var(--heading-font);font-size:24px;line-height:1.3;font-weight:600;color:#e8e6e3}
+  .card p{font-size:16px;line-height:1.5;color:#818898}
+  .just{text-align:justify}
+  .punch{margin-top:44px;font-weight:600}
+  .count{margin-bottom:42px;font-size:16px;font-weight:500}
+  .ph{position:relative;margin-top:23px;overflow:hidden;border:1px solid #272c35;border-radius:12px;line-height:0}
+  .ph img{display:block;width:100%;margin:0}
+  .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(to top,rgba(12,14,18,.9),rgba(0,0,0,0))}
+  .proof{margin-bottom:0;font-size:24px;line-height:1.3;font-weight:800}
+  .q{margin-top:24px;padding:24px;background:#16181d;border:1px solid #272c35;border-radius:12px;text-align:left}
+  .st{color:#ff9500;letter-spacing:3px;margin-bottom:12px}
+  .nm{margin:29px 0 0;font-size:14px;line-height:1.4;font-weight:600}
+  .ct{font-size:12px;line-height:1.3;color:#818898}
+  .intro{margin-bottom:42px}
+  .row{display:flex;align-items:center;gap:12px;margin-top:16px;padding:18px 16px;background:#16181d;border:1px solid #272c35;border-radius:12px;text-align:left;font-size:16px;line-height:1.4;font-weight:500}
+  .mini{display:block;width:20px;height:20px;flex-shrink:0;object-fit:cover}
+  .bx{margin-top:56px;padding:30px 32px 32px;background:#16181d;border:1px solid #ff9500;border-radius:24px}
+  .bh{display:flex;align-items:center;justify-content:center;gap:24px;text-align:left;font-size:24px;line-height:1.3;font-weight:700;color:#ff9500}
+  .gift{font-size:36px}
+  .bhx{display:block;max-width:110px}
+  .bn{display:flex;align-items:center;gap:16px;margin-top:16px;padding:20px;background:#1e2229;border-radius:16px;text-align:left}
+  .dot{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:50%;background:rgba(255,149,0,.3)}
+  .bt{font-size:20px;line-height:1.4;font-weight:800;color:#ff9500}
+  .bd{font-size:18px;font-weight:500}
+  .kit{margin-top:40px;padding:32px 22px;background:#16181d;border:1px solid #ff9500;border-radius:16px}
+  .kt{font-size:26px;line-height:1.2;font-weight:700}
+  .price{margin:8px 0 0;font-size:59px;line-height:1.2;font-weight:800;color:#ff9500}
+  ul{margin:36px 0 30px;padding:0;list-style:none;text-align:left}
+  li{display:flex;gap:12px;margin-top:12px;font-size:16px;line-height:1.5}
+  li::before{content:"✓";color:#ff9500;font-weight:800}
+  .tiny{font-size:12px;color:#818898}
+  .buy{display:block;margin:0 -10px 16px}
+  .buy img{display:block;width:100%;max-width:360px;margin:0 auto}
+  .shield{display:block;width:64px;height:64px;margin:0 auto 16px;object-fit:cover}
+  .foot{padding-top:20px;padding-bottom:20px;background:#000;color:#464a52}
+  .foot p{font-size:11px;line-height:1.6}
+  .gap{margin-top:18px}
+  /* telas maiores: mantém a coluna central, como na original */
+  @media(min-width:768px){.w{max-width:480px}.mock{width:380px}}
+
+  /* ===== CHECKOUT TRANSPARENTE ===== */
+  .ck{scroll-margin-top:12px}
+  .ck .box{margin-top:28px;padding:26px 20px;background:#16181d;border:1px solid #ff9500;border-radius:16px;text-align:left}
+  .ck .sum{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid #272c35;font-size:15px;font-weight:600}
+  .ck .sum b{color:#ff9500;font-size:22px}
+  .ck label{display:block;margin:14px 0 6px;font-size:13px;font-weight:600;color:#c9c7c3}
+  .ck input{width:100%;padding:14px 12px;border-radius:10px;border:1px solid #333a45;background:#0c0e12;color:#e8e6e3;font:inherit;font-size:16px}
+  .ck input:focus{outline:2px solid #ff9500;border-color:#ff9500}
+  .ck .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ck .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0 4px}
+  .ck .tab{padding:14px 8px;border-radius:10px;border:1px solid #333a45;background:#0c0e12;color:#c9c7c3;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .ck .tab.on{border-color:#ff9500;background:rgba(255,149,0,.14);color:#ff9500}
+  .ck .pay-btn{display:block;width:100%;margin-top:22px;padding:20px 12px;border:0;border-radius:14px;background:#ff9500;color:#000;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+  .ck .pay-btn[disabled]{opacity:.6;cursor:wait}
+  .ck .msg{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5);color:#ffb4b4;font-size:14px;line-height:1.5}
+  .ck .safe{margin-top:14px;font-size:12px;color:#818898;text-align:center}
+  .ck .pixbox{text-align:center}
+  .ck .pixbox h3{margin:0 0 6px;font-size:22px;color:#e8e6e3}
+  .ck .qr{display:inline-block;margin:16px auto;padding:12px;background:#fff;border-radius:12px}
+  .ck .qr svg{display:block;width:210px;height:210px}
+  .ck .code{width:100%;padding:12px;border-radius:10px;border:1px dashed #555;background:#0c0e12;color:#c9c7c3;font-size:12px;word-break:break-all;text-align:left;max-height:84px;overflow:auto}
+  .ck .copy{display:block;width:100%;margin-top:10px;padding:16px;border:0;border-radius:12px;background:#ff9500;color:#000;font:inherit;font-weight:800;cursor:pointer}
+  .ck .wait{margin-top:14px;font-size:14px;color:#818898}
+  .ck .ok{text-align:center}
+  .ck .ok .big{font-size:56px;line-height:1}
+  .ck .ok h3{margin:10px 0 8px;font-size:24px;color:#34d27b}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- TOPO -->
+<section class="s top">
+  <div class="w">
+    <h1>Pack Tesouro do Serralheiro</h1>
+    <p class="sub">+ de 3000 Projetos prontos de serralheria para <span class="or">copiar, fabricar e vender</span></p>
+    <img src="IMG/t-topo" alt="Pack Tesouro do Serralheiro com projetos impressos e ferramentas" class="mock">
+    <p class="lead">Não é curso. São projetos testados, com medidas, lista de material, custo e lucro estimado. Tudo pronto para você fabricar e vender.</p>
+    <a class="btn" href="#checkout">QUERO O PACK AGORA</a>
+  </div>
+</section>
+
+<!-- VOCÊ SE IDENTIFICA -->
+<section class="s alt">
+  <div class="w">
+    <h2>Você se identifica?</h2>
+    <p class="kick">O problema não é falta de serviço. É falta de projeto certo.</p>
+    <div class="card"><img src="IMG/t-icones" alt="" class="ic i0"><h3>Perde tempo desenhando</h3><p>Horas no papel ou no computador tentando criar projetos do zero.</p></div>
+    <div class="card"><img src="IMG/t-icones" alt="" class="ic i1"><h3>Não sabe o que fabricar</h3><p>Fica sem ideias de produtos que realmente vendem no mercado.</p></div>
+    <div class="card"><img src="IMG/t-icones" alt="" class="ic i2"><h3>Lucro baixo</h3><p>Fabrica peças sem saber o custo real e acaba vendendo barato demais.</p></div>
+    <div class="card"><img src="IMG/t-icones" alt="" class="ic i3"><h3>Perde clientes</h3><p>Sem um catálogo profissional, o cliente não confia e vai para o concorrente.</p></div>
+  </div>
+</section>
+
+<!-- O QUE É -->
+<section class="s">
+  <div class="w">
+    <h2>O que é o Pack?</h2>
+    <p class="just mut">É um pacote completo com + de 3000 projetos de serralheria prontos, organizados por categoria, com medidas, material, custo e preço de venda.</p>
+    <p class="punch">Você não aprende teoria. Você copia o projeto, fabrica e vende.</p>
+    <img src="IMG/t-topo" alt="Pack Tesouro do Serralheiro" class="again">
+  </div>
+</section>
+
+<!-- MODELOS -->
+<section class="s alt">
+  <div class="w">
+    <h2>Veja alguns modelos:</h2>
+    <p class="count mut">+ 3000 projetos em diversas categorias!</p>
+    <div class="ph"><img src="IMG/t-foto01" alt="Modelo de projeto 1"></div>
+    <div class="ph"><img src="IMG/t-foto02" alt="Modelo de projeto 2"></div>
+    <div class="ph"><img src="IMG/t-foto03" alt="Modelo de projeto 3"></div>
+    <div class="ph"><img src="IMG/t-foto04" alt="Modelo de projeto 4"></div>
+    <div class="ph"><img src="IMG/t-foto05" alt="Modelo de projeto 5"></div>
+    <div class="ph"><img src="IMG/t-foto06" alt="Modelo de projeto 6"></div>
+    <div class="ph"><img src="IMG/t-foto07" alt="Modelo de projeto 7"></div>
+    <div class="ph"><img src="IMG/t-foto08" alt="Modelo de projeto 8"></div>
+    <div class="ph"><img src="IMG/t-foto09" alt="Modelo de projeto 9"></div>
+    <div class="ph"><img src="IMG/t-foto10" alt="Modelo de projeto 10"></div>
+    <div class="ph"><img src="IMG/t-foto11" alt="Modelo de projeto 11"></div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="s">
+  <div class="w">
+    <h2 class="proof">QUEM JÁ COMPROU APROVA:</h2>
+    <div class="q"><p class="st">☆☆☆☆☆</p><p class="mut">"Já fiz mais de 30 projetos do pack. O que mais vende são os portões e as grades. Material de primeira qualidade!"</p><p class="nm">Carlos Silva</p><p class="ct">São Paulo, SP</p></div>
+    <div class="q"><p class="st">☆☆☆☆☆</p><p class="mut">"Melhor investimento que fiz. Os projetos vêm com tudo: medidas, material, custo. É só fabricar e vender."</p><p class="nm">Roberto Almeida</p><p class="ct">Belo Horizonte, MG</p></div>
+    <div class="q"><p class="st">☆☆☆☆☆</p><p class="mut">"Eu não tinha ideia do que fabricar. Com o pack, comecei a produzir escadas e corrimãos. Meu faturamento triplicou!"</p><p class="nm">José Santos</p><p class="ct">Curitiba, PR</p></div>
+  </div>
+</section>
+
+<!-- O QUE VEM DENTRO -->
+<section class="s alt">
+  <div class="w">
+    <h2>O QUE VEM DENTRO:</h2>
+    <p class="intro mut">Cada projeto inclui tudo que você precisa para fabricar e vender</p>
+    <div class="row"><img src="IMG/t-icones" alt="" class="mini i4"><span>Medidas exatas de cada peça</span></div>
+    <div class="row"><img src="IMG/t-icones" alt="" class="mini i5"><span>Lista completa de material</span></div>
+    <div class="row"><img src="IMG/t-icones" alt="" class="mini i6"><span>Esquema de corte detalhado</span></div>
+    <div class="row"><img src="IMG/t-icones" alt="" class="mini i7"><span>Dicas de montagem e acabamento</span></div>
+    <div class="row"><img src="IMG/t-icones" alt="" class="mini i8"><span>Custo médio de produção</span></div>
+    <div class="row"><img src="IMG/t-icones" alt="" class="mini i9"><span>Sugestão de preço de venda</span></div>
+    <div class="row"><img src="IMG/t-icones" alt="" class="mini i10"><span>Lucro estimado por peça</span></div>
+    <div class="bx">
+      <p class="bh"><span class="gift">🎁</span><span class="bhx">4 Bônus Inclusos</span></p>
+      <div class="bn"><span class="dot"><img src="IMG/t-icones" alt="" class="mini i11"></span><div><p class="bt">Bônus 1</p><p class="bd">Planilha automática de precificação</p></div></div>
+      <div class="bn"><span class="dot"><img src="IMG/t-icones" alt="" class="mini i12"></span><div><p class="bt">Bônus 2</p><p class="bd">Lista de fornecedores</p></div></div>
+      <div class="bn"><span class="dot"><img src="IMG/t-icones" alt="" class="mini i13"></span><div><p class="bt">Bônus 3</p><p class="bd">Guia: quanto cobrar sem perder serviço</p></div></div>
+      <div class="bn"><span class="dot"><img src="IMG/t-icones" alt="" class="mini i14"></span><div><p class="bt">Bônus 4</p><p class="bd">Projetos mais pedidos em cidades pequenas</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="s" id="conteudo">
+  <div class="w">
+    <h2>GARANTA JÁ O SEU!</h2>
+    <p class="mut">Investimento único · Acesso imediato</p>
+    <div class="kit">
+      <p class="kt">KIT PROFISSIONAL</p>
+      <p class="price">R$4,99</p>
+      <ul>
+        <li>+ de 3000 projetos</li>
+        <li>Planilha automática de precificação</li>
+        <li>Lista de fornecedores</li>
+        <li>Guia: quanto cobrar sem perder serviço</li>
+        <li>Projetos mais pedidos em cidades pequenas</li>
+        <li>300 Projetos de portões</li>
+        <li>Projetos de carretinhas</li>
+        <li>Projetos de reboques</li>
+        <li>Projetos de carretas/plataformas</li>
+        <li>Projetos automotivos</li>
+        <li>600 projetos de móveis industriais</li>
+        <li>500 projetos de Estruturas rápidas</li>
+        <li>50 projetos de churrasqueiras</li>
+        <li>100 projetos de aparelho de academia</li>
+        <li>Certificado</li>
+        <li>Acesso vitalício</li>
+      </ul>
+      <a class="buy" href="#checkout"><img src="IMG/t-selo" alt="Comprar agora"></a>
+      <p class="tiny">Acesso imediato pelo e-mail</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT TRANSPARENTE -->
+<section class="s alt ck" id="checkout">
+  <div class="w">
+    <h2>Finalize seu pedido</h2>
+    <p class="mut">Pagamento seguro. Acesso imediato por e-mail.</p>
+
+    <div class="box">
+      <div class="sum"><span>Pack Tesouro do Serralheiro</span><b id="ck-price">R$ 4,99</b></div>
+
+      <form id="ck-form" novalidate>
+        <label for="ck-name">Nome completo</label>
+        <input id="ck-name" name="name" autocomplete="name" required>
+        <label for="ck-email">E-mail (o acesso chega aqui)</label>
+        <input id="ck-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+        <div class="two">
+          <div><label for="ck-phone">WhatsApp</label><input id="ck-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></div>
+          <div><label for="ck-cpf">CPF</label><input id="ck-cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab on" data-m="pix">Pix</button>
+          <button type="button" class="tab" data-m="credit_card" id="ck-tab-card">Cartão</button>
+        </div>
+
+        <div id="ck-card" hidden>
+          <label for="ck-cardnum">Número do cartão</label>
+          <input id="ck-cardnum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+          <label for="ck-holder">Nome impresso no cartão</label>
+          <input id="ck-holder" autocomplete="cc-name">
+          <div class="two">
+            <div><label for="ck-exp">Validade</label><input id="ck-exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA"></div>
+            <div><label for="ck-cvv">CVV</label><input id="ck-cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div>
+          </div>
+        </div>
+
+        <div class="msg" id="ck-err" hidden role="alert"></div>
+        <button class="pay-btn" id="ck-submit" type="submit">PAGAR COM PIX</button>
+        <p class="safe">🔒 Ambiente seguro · Garantia de 7 dias</p>
+      </form>
+
+      <div class="pixbox" id="ck-pix" hidden>
+        <h3>Pague com Pix</h3>
+        <p class="mut" style="font-size:15px">Abra o app do seu banco, escolha Pix e leia o QR Code ou use o Pix Copia e Cola.</p>
+        <div class="qr" id="ck-qr"></div>
+        <div class="code" id="ck-code"></div>
+        <button class="copy" id="ck-copy" type="button">COPIAR CÓDIGO PIX</button>
+        <p class="wait" id="ck-wait">Aguardando o pagamento...</p>
+      </div>
+
+      <div class="ok" id="ck-ok" hidden>
+        <div class="big">✅</div>
+        <h3>Pagamento confirmado!</h3>
+        <p class="mut" style="font-size:16px">Enviamos o seu acesso para o e-mail informado. Se não aparecer em alguns minutos, olhe também o spam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="w">
+    <h2>Projeto para a vida toda</h2>
+    <p class="mut">Lembrando: São mais de 3000 projetos!</p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="w">
+    <img src="IMG/t-icones" alt="" class="shield i16">
+    <h2>Garantia de 7 dias</h2>
+    <p class="mut">Se dentro de 7 dias você sentir que o Pack Tesouro do Serralheiro não é para você, basta solicitar o reembolso direto na plataforma e devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia. O risco é todo nosso.</p>
+  </div>
+</section>
+
+<section class="s foot">
+  <div class="w">
+    <p>© 2026 pack do Serralheiro. Todos os direitos reservados.</p>
+    <p class="gap">Este é um produto digital desenvolvido para fins educacionais e profissionais. É proibida a reprodução, distribuição, revenda ou compartilhamento do conteúdo sem autorização.</p>
+    <p class="gap">pack do Serralheiro — Uma realização</p>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
