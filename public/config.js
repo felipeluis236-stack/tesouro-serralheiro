@@ -4,7 +4,7 @@
    ============================================================ */
 window.CFG = {
   /* ID do Pixel da Meta (Gerenciador de Eventos > Fontes de dados). Vazio = pixel desligado. */
-  META_PIXEL_ID: "",
+  META_PIXEL_ID: "379183981584871",
 
   /* ID do Pixel do Utmify (Utmify > Pixels). Vazio = desligado. */
   UTMIFY_PIXEL_ID: "",
