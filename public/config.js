@@ -7,7 +7,7 @@ window.CFG = {
   META_PIXEL_ID: "379183981584871",
 
   /* ID do Pixel do Utmify (Utmify > Pixels). Vazio = desligado. */
-  UTMIFY_PIXEL_ID: "",
+  UTMIFY_PIXEL_ID: "6b2fdea3c2ed9b574feb9291",
 
   /* client_id da chave de API da Cakto usada SÓ para cartão no navegador.
      Crie uma chave com os escopos: leitura, escrita e tokenização de cartão.
