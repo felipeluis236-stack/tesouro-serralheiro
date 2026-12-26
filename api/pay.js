@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method' });
 
-  const offerId = process.env.CAKTO_OFFER_ID;
+const offerId = String(process.env.CAKTO_OFFER_ID || '').trim().replace(/_\d+$/, '');
   if (!offerId || !process.env.CAKTO_CLIENT_ID || !process.env.CAKTO_CLIENT_SECRET) {
     console.error('variáveis de ambiente da Cakto ausentes');
     return res.status(500).json({ ok: false, error: 'config' });
