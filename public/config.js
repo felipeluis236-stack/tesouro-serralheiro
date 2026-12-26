@@ -15,7 +15,7 @@ window.CFG = {
   CAKTO_SDK_CLIENT_ID: "",
 
   /* Preço exibido e enviado ao pixel (precisa bater com a oferta da Cakto) */
-  PRICE: 4.99,
+PRICE: 5.00,
   CURRENCY: "BRL",
   PRODUCT_NAME: "Pack Tesouro do Serralheiro",
 
