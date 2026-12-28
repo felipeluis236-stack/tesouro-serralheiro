@@ -19,6 +19,12 @@ PRICE: 5.00,
   CURRENCY: "BRL",
   PRODUCT_NAME: "Pack Tesouro do Serralheiro",
 
+  /* Planos da página. Cada link é uma oferta da Cakto. */
+  PLANS: {
+    premium: { price: 12.90, name: "Plano Premium - Pack do Serralheiro", url: "https://pay.cakto.com.br/swyymsc", button: "QUERO O PLANO PREMIUM" },
+    profissional: { price: 5.00, name: "Pack Tesouro do Serralheiro", url: "https://pay.cakto.com.br/8ye7r7u_1553708", button: "QUERO O KIT PROFISSIONAL" }
+  },
+
   /* Imagens. O script scripts/baixar-imagens.mjs baixa tudo para public/assets
      e troca estes dois valores sozinho. */
   IMG_BASE: "https://tesourodoserralheirocheck.paginatto.com/api/public/sites/tesourodoserralheiro/images",

@@ -72,6 +72,25 @@
   /* telas maiores: mantém a coluna central, como na original */
   @media(min-width:768px){.w{max-width:480px}.mock{width:380px}}
 
+  .plan{display:block;position:relative;margin-top:16px;padding:20px 18px;background:#16181d;border:1px solid #2c323c;border-radius:14px;text-align:left;cursor:pointer}
+  .plan:has(input:checked){border:2px solid #ff9500;padding:19px 17px}
+  .top-plan{margin-top:30px;background:linear-gradient(180deg,#231b0e,#16181d 60%)}
+  .ph-row{display:flex;align-items:center;gap:10px}
+  .plan input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:#ff9500}
+  .plan .kt{flex:1;font-size:18px}
+  .plan .price{margin:0;font-size:22px;white-space:nowrap}
+  .top-plan .price{font-size:28px}
+  .plan ul{margin:14px 0 0;padding-top:6px;border-top:1px solid #2c323c}
+  .plan li{margin-top:8px;font-size:14px}
+  .tag{position:absolute;top:-10px;right:16px;padding:3px 10px;border-radius:6px;background:#ff9500;color:#000;font-size:11px;font-weight:800;letter-spacing:.5px}
+
+  .extra{display:block;margin-top:8px;font-size:13px;font-weight:700;color:#ffc36b}
+  .plan li.head{margin-top:14px;font-size:11px;font-weight:800;letter-spacing:.8px;color:#ff9500}
+  .plan li.head::before{content:none}
+  .nudge{margin-top:14px;font-size:14px;color:#ffc36b}
+
+  .plan li.course{margin-top:14px;padding:12px;border-radius:10px;background:rgba(255,149,0,.13);border:1px solid rgba(255,149,0,.45)}
+
   /* ===== CHECKOUT TRANSPARENTE ===== */
   .ck{scroll-margin-top:12px}
   .ck .box{margin-top:28px;padding:26px 20px;background:#16181d;border:1px solid #ff9500;border-radius:16px;text-align:left}
@@ -109,8 +128,8 @@
     <h1>Pack Tesouro do Serralheiro</h1>
     <p class="sub">+ de 3000 Projetos prontos de serralheria para <span class="or">copiar, fabricar e vender</span></p>
     <img src="IMG/t-topo" alt="Pack Tesouro do Serralheiro com projetos impressos e ferramentas" class="mock">
-    <p class="lead">Não é curso. São projetos testados, com medidas, lista de material, custo e lucro estimado. Tudo pronto para você fabricar e vender.</p>
-    <a class="btn" href="#checkout">QUERO O PACK AGORA</a>
+    <p class="lead">São projetos testados, com medidas, lista de material, custo e lucro estimado. Tudo pronto para você fabricar e vender.</p>
+    <a class="btn" href="#planos">QUERO O PACK AGORA</a>
   </div>
 </section>
 
@@ -192,35 +211,44 @@
   <div class="w">
     <h2>GARANTA JÁ O SEU!</h2>
     <p class="mut">Investimento único · Acesso imediato</p>
-    <div class="kit">
-      <p class="kt">KIT PROFISSIONAL</p>
-      <p class="price">R$5,00</p>
-      <ul>
-        <li>+ de 3000 projetos</li>
-        <li>Planilha automática de precificação</li>
-        <li>Lista de fornecedores</li>
-        <li>Guia: quanto cobrar sem perder serviço</li>
-        <li>Projetos mais pedidos em cidades pequenas</li>
-        <li>300 Projetos de portões</li>
-        <li>Projetos de carretinhas</li>
-        <li>Projetos de reboques</li>
-        <li>Projetos de carretas/plataformas</li>
-        <li>Projetos automotivos</li>
-        <li>600 projetos de móveis industriais</li>
-        <li>500 projetos de Estruturas rápidas</li>
-        <li>50 projetos de churrasqueiras</li>
-        <li>100 projetos de aparelho de academia</li>
-        <li>Certificado</li>
-        <li>Acesso vitalício</li>
-      </ul>
-      <a class="buy" href="#checkout"><img src="IMG/t-selo" alt="Comprar agora"></a>
-      <p class="tiny">Acesso imediato pelo e-mail</p>
+    <div id="planos" role="radiogroup" aria-label="Escolha seu plano">
+      <label class="plan top-plan">
+        <span class="tag">RECOMENDADO</span>
+        <span class="ph-row"><input type="radio" name="plano" value="premium" checked><span class="kt">Plano Premium</span><span class="price">R$12,90</span></span>
+        <span class="extra">Só R$7,90 a mais, em pagamento único</span>
+        <ul>
+          <li><b>Tudo do Kit Profissional</b></li>
+          <li class="course"><span><b>Curso em vídeo com 95 aulas</b> do canal Oficina Garagem: corte, solda, acabamento, portões, janelas, móveis e estruturas. Certificado ao concluir.</span></li>
+          <li class="head">PARA CONSEGUIR CLIENTES</li>
+          <li>Textos prontos para divulgar seus serviços</li>
+          <li>Mensagens prontas para WhatsApp</li>
+          <li class="head">PARA COBRAR CERTO</li>
+          <li>Calculadora de orçamento e lucro</li>
+          <li>Modelos de orçamento e recibo</li>
+          <li>Controle de clientes e recebimentos</li>
+          <li class="head">PARA ENTREGAR SEM DOR DE CABEÇA</li>
+          <li>Guia passo a passo das etapas</li>
+          <li>Ficha de medição e ordem de serviço</li>
+          <li>Modelo de contrato e termo de garantia</li>
+        </ul>
+      </label>
+      <label class="plan">
+        <span class="ph-row"><input type="radio" name="plano" value="profissional"><span class="kt">Kit Profissional</span><span class="price">R$5,00</span></span>
+        <ul>
+          <li>+ de 3000 projetos: portões, carretas, móveis, estruturas e mais</li>
+          <li>4 bônus: precificação, fornecedores, guia de preços e projetos mais pedidos</li>
+          <li>Certificado e acesso vitalício</li>
+        </ul>
+      </label>
     </div>
+    <p class="nudge" id="nudge" hidden>No Kit Profissional você fica sem o curso em vídeo e os materiais para divulgar, orçar e entregar. O Premium custa só R$7,90 a mais.</p>
+    <a class="btn" id="comprar" href="#">QUERO O PLANO PREMIUM</a>
+    <p class="tiny">Pagamento seguro na Cakto · Acesso imediato pelo e-mail</p>
   </div>
 </section>
 
 <!-- CHECKOUT TRANSPARENTE -->
-<section class="s alt ck" id="checkout">
+<section class="s alt ck" id="checkout" hidden>
   <div class="w">
     <h2>Finalize seu pedido</h2>
     <p class="mut">Pagamento seguro. Acesso imediato por e-mail.</p>

@@ -70,24 +70,35 @@
     document.head.appendChild(us);
   })();
 
-  /* ---------- InitiateCheckout: 1x, quando a pessoa chega ao formulário ---------- */
-  var icSent = false;
-  function initiateCheckout() {
-    if (icSent) return; icSent = true;
-    track('InitiateCheckout', evData);
+  /* ---------- Planos (Premium vem marcado) e InitiateCheckout ---------- */
+  var PLANS = C.PLANS;
+  var radios = document.querySelectorAll('input[name="plano"]');
+  var buy = $('comprar');
+  function plan() {
+    var r = document.querySelector('input[name="plano"]:checked');
+    return PLANS[r ? r.value : 'premium'];
   }
-  var ckSection = $('checkout');
-  if ('IntersectionObserver' in window && ckSection) {
-    new IntersectionObserver(function (es, ob) {
-      if (es[0].isIntersecting) { initiateCheckout(); ob.disconnect(); }
-    }, { threshold: 0.25 }).observe(ckSection);
+  function refresh() {
+    buy.textContent = plan().button;
+    $('nudge').hidden = plan() === PLANS.premium;
   }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href="#checkout"]');
-    if (a) initiateCheckout();
+  for (var n = 0; n < radios.length; n++) radios[n].addEventListener('change', refresh);
+  // o navegador pode restaurar a escolha anterior ao voltar do checkout
+  window.addEventListener('pageshow', function () {
+    document.querySelector('input[value="premium"]').checked = true; refresh();
+  });
+  buy.addEventListener('click', function (e) {
+    e.preventDefault();
+    var pl = plan();
+    track('InitiateCheckout', { value: pl.price, currency: evData.currency, content_name: pl.name, content_type: 'product' });
+    var p = new URLSearchParams(utms);
+    var f = new URLSearchParams(location.search).get('fbclid');
+    if (f) p.set('fbclid', f);
+    var q = p.toString();
+    setTimeout(function () { location.href = pl.url + (q ? '?' + q : ''); }, 300);
   });
 
-(function(){var U='https://pay.cakto.com.br/8ye7r7u_1553708';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#checkout"]');if(!a)return;e.preventDefault();var p=new URLSearchParams();Object.keys(utms).forEach(function(k){p.set(k,utms[k]);});try{var f=new URLSearchParams(location.search).get('fbclid');if(f)p.set('fbclid',f);}catch(x){}var q=p.toString();setTimeout(function(){location.href=U+(q?'?'+q:'');},300);});})(); /* ---------- Máscaras ---------- */
+ /* ---------- Máscaras ---------- */
   function digits(s) { return String(s || '').replace(/\D/g, ''); }
   function mask(el, fn) { el.addEventListener('input', function () { el.value = fn(el.value); }); }
   mask($('ck-phone'), function (v) {
